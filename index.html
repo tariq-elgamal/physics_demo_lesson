@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics Demo Lesson — Newton's Laws of Motion</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;600;700;800;900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #e8eaf6;
+    --bg: #080c1a;
+    --bg2: #0d1326;
+    --card: #0f1630;
+    --card2: #131d3a;
+    --accent1: #ff6b35;
+    --accent2: #4fc3f7;
+    --accent3: #00e676;
+    --accent4: #ffd740;
+    --accent5: #ea5fff;
+    --muted: #7986a8;
+    --border: #1e2d52;
+    --border2: #263660;
+    --radius: 14px;
+    --glow1: 0 0 20px rgba(255,107,53,0.3);
+    --glow2: 0 0 20px rgba(79,195,247,0.3);
+    --glow3: 0 0 20px rgba(0,230,118,0.3);
+    --glow4: 0 0 20px rgba(255,215,64,0.3);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse at 15% 20%, rgba(79,195,247,0.06) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 80%, rgba(255,107,53,0.06) 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 50%, rgba(234,95,255,0.04) 0%, transparent 70%);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #060a18 0%, #0d1630 50%, #060f20 100%);
+    color: #fff;
+    padding: 56px 56px 48px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(79,195,247,0.12) 0%, transparent 70%);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -120px; left: 20%;
+    width: 350px; height: 350px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,107,53,0.1) 0%, transparent 70%);
+  }
+  .hero-particles {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.4) 0%, transparent 0%),
+      radial-gradient(1px 1px at 70% 15%, rgba(255,255,255,0.3) 0%, transparent 0%),
+      radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,0.2) 0%, transparent 0%),
+      radial-gradient(1px 1px at 80% 50%, rgba(255,255,255,0.35) 0%, transparent 0%),
+      radial-gradient(1px 1px at 10% 80%, rgba(255,255,255,0.25) 0%, transparent 0%),
+      radial-gradient(1px 1px at 60% 85%, rgba(255,255,255,0.2) 0%, transparent 0%),
+      radial-gradient(1px 1px at 90% 30%, rgba(255,255,255,0.3) 0%, transparent 0%),
+      radial-gradient(2px 2px at 30% 50%, rgba(79,195,247,0.5) 0%, transparent 0%),
+      radial-gradient(2px 2px at 75% 65%, rgba(255,107,53,0.4) 0%, transparent 0%);
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(79,195,247,0.12);
+    border: 1px solid rgba(79,195,247,0.3);
+    color: var(--accent2);
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+    position: relative; z-index: 1;
+  }
+  .hero h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(26px, 4vw, 50px);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 1;
+    letter-spacing: -0.5px;
+    text-shadow: 0 0 40px rgba(79,195,247,0.2);
+  }
+  .hero h1 span {
+    background: linear-gradient(90deg, var(--accent4), var(--accent1));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 16px;
+    margin-top: 24px;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    color: rgba(255,255,255,0.5);
+    position: relative; z-index: 1;
+  }
+  .hero-meta span {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent2); display: inline-block; box-shadow: 0 0 6px var(--accent2); }
+
+  /* MAIN LAYOUT */
+  .page-wrap { max-width: 980px; margin: 0 auto; padding: 40px 24px 120px; }
+
+  /* SECTION TITLES */
+  .section-label {
+    font-family: 'Orbitron', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 8px;
+    opacity: 0.8;
+  }
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--ink);
+  }
+
+  /* PHASE TABS */
+  .phase-tabs {
+    display: flex; gap: 4px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 6px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .phase-tab {
+    flex: 1; min-width: 100px;
+    padding: 10px 14px;
+    border: none;
+    background: transparent;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    transition: all 0.2s;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+  .phase-tab.active {
+    background: linear-gradient(135deg, #1a2a5e, #1e3470);
+    color: var(--accent2);
+    border: 1px solid rgba(79,195,247,0.3);
+    box-shadow: 0 0 16px rgba(79,195,247,0.15);
+  }
+  .phase-tab:hover:not(.active) { background: var(--card2); color: var(--ink); }
+
+  /* PHASE PANELS */
+  .phase-panel { display: none; animation: fadeUp 0.3s ease; }
+  .phase-panel.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(79,195,247,0.2), transparent);
+  }
+  .card-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 16px;
+  }
+  .card-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .ic-red { background: rgba(255,107,53,0.15); border: 1px solid rgba(255,107,53,0.25); }
+  .ic-blue { background: rgba(79,195,247,0.12); border: 1px solid rgba(79,195,247,0.25); }
+  .ic-green { background: rgba(0,230,118,0.12); border: 1px solid rgba(0,230,118,0.25); }
+  .ic-amber { background: rgba(255,215,64,0.12); border: 1px solid rgba(255,215,64,0.25); }
+  .card-title { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; color: var(--ink); }
+  .card-time { font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .badge-group { background: rgba(79,195,247,0.12); color: var(--accent2); border: 1px solid rgba(79,195,247,0.25); }
+  .badge-individual { background: rgba(0,230,118,0.12); color: var(--accent3); border: 1px solid rgba(0,230,118,0.25); }
+  .badge-discuss { background: rgba(255,215,64,0.12); color: var(--accent4); border: 1px solid rgba(255,215,64,0.25); }
+  .badge-hands { background: rgba(255,107,53,0.12); color: var(--accent1); border: 1px solid rgba(255,107,53,0.25); }
+
+  /* GRID */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 640px) {
+    .two-col, .three-col { grid-template-columns: 1fr; }
+  }
+
+  /* SIMULATIONS */
+  .sim-box {
+    background: #050812;
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+  }
+  .sim-title {
+    padding: 12px 20px;
+    background: rgba(79,195,247,0.05);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent2);
+    border-bottom: 1px solid var(--border);
+    letter-spacing: 0.5px;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    cursor: pointer;
+  }
+  .sim-controls {
+    padding: 16px 20px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    background: rgba(0,0,0,0.3);
+    border-top: 1px solid var(--border);
+  }
+  .sim-btn {
+    padding: 8px 18px;
+    border: 1px solid var(--border2);
+    background: rgba(255,255,255,0.04);
+    color: rgba(255,255,255,0.75);
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+  .sim-btn:hover { background: rgba(79,195,247,0.1); border-color: rgba(79,195,247,0.3); color: var(--accent2); }
+  .sim-btn.primary { background: rgba(255,107,53,0.2); border-color: rgba(255,107,53,0.4); color: var(--accent1); }
+  .sim-btn.primary:hover { background: rgba(255,107,53,0.3); }
+  .sim-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    flex: 1;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  input[type=range] { accent-color: var(--accent2); }
+
+  /* QUESTION CARDS */
+  .q-card {
+    border-left: 3px solid var(--accent2);
+    background: rgba(79,195,247,0.05);
+    padding: 16px 20px;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    margin-bottom: 12px;
+  }
+  .q-num { font-family: 'Orbitron', monospace; font-size: 10px; font-weight: 700; color: var(--accent2); margin-bottom: 4px; letter-spacing: 1px; }
+  .q-text { font-size: 14px; color: var(--ink); }
+  .q-answer {
+    margin-top: 10px;
+    width: 100%;
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    background: rgba(255,255,255,0.04);
+    resize: vertical;
+    min-height: 60px;
+    color: var(--ink);
+  }
+  .q-answer:focus { outline: none; border-color: rgba(79,195,247,0.4); box-shadow: 0 0 12px rgba(79,195,247,0.1); }
+
+  /* LAW CARDS */
+  .law-card {
+    border-radius: var(--radius);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .law-card::before {
+    content: attr(data-num);
+    position: absolute;
+    right: -10px; top: -20px;
+    font-family: 'Orbitron', monospace;
+    font-size: 90px;
+    font-weight: 900;
+    opacity: 0.06;
+    line-height: 1;
+  }
+  .law-1 { background: rgba(255,107,53,0.08); border: 1px solid rgba(255,107,53,0.2); }
+  .law-2 { background: rgba(79,195,247,0.08); border: 1px solid rgba(79,195,247,0.2); }
+  .law-3 { background: rgba(0,230,118,0.08); border: 1px solid rgba(0,230,118,0.2); }
+  .law-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  .law-1 .law-name { color: var(--accent1); }
+  .law-2 .law-name { color: var(--accent2); }
+  .law-3 .law-name { color: var(--accent3); }
+  .law-formula {
+    font-family: 'Orbitron', monospace;
+    font-size: 22px;
+    font-weight: 800;
+    margin: 8px 0;
+  }
+  .law-1 .law-formula { color: var(--accent1); text-shadow: 0 0 16px rgba(255,107,53,0.4); }
+  .law-2 .law-formula { color: var(--accent2); text-shadow: 0 0 16px rgba(79,195,247,0.4); }
+  .law-3 .law-formula { color: var(--accent3); text-shadow: 0 0 16px rgba(0,230,118,0.4); }
+  .law-text { font-size: 13px; color: rgba(232,234,246,0.75); line-height: 1.5; }
+
+  /* REAL WORLD CARDS */
+  .rw-card {
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    background: var(--card);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+  .rw-card:hover { transform: translateY(-4px); border-color: var(--border2); box-shadow: 0 8px 28px rgba(0,0,0,0.4); }
+  .rw-top {
+    padding: 20px;
+    font-size: 32px;
+    text-align: center;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid var(--border);
+  }
+  .rw-body { padding: 14px; }
+  .rw-title { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: var(--ink); }
+  .rw-law { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 20px; display: inline-block; margin-bottom: 8px; font-family: 'Orbitron', monospace; letter-spacing: 0.5px; }
+  .rw-l1 { background: rgba(255,107,53,0.15); color: var(--accent1); border: 1px solid rgba(255,107,53,0.25); }
+  .rw-l2 { background: rgba(79,195,247,0.12); color: var(--accent2); border: 1px solid rgba(79,195,247,0.25); }
+  .rw-l3 { background: rgba(0,230,118,0.12); color: var(--accent3); border: 1px solid rgba(0,230,118,0.25); }
+  .rw-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* FORCE CALCULATOR */
+  .calc-box { background: #050812; border: 1px solid var(--border2); border-radius: var(--radius); padding: 24px; color: #fff; }
+  .calc-title { font-family: 'Orbitron', monospace; font-size: 13px; font-weight: 700; margin-bottom: 16px; color: var(--accent4); letter-spacing: 1px; }
+  .calc-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .calc-label { font-size: 12px; color: rgba(255,255,255,0.5); width: 90px; flex-shrink: 0; font-family: 'JetBrains Mono', monospace; }
+  .calc-input {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: #fff;
+    font-size: 14px;
+    font-family: 'Orbitron', monospace;
+  }
+  .calc-result {
+    background: linear-gradient(135deg, rgba(255,107,53,0.2), rgba(255,107,53,0.1));
+    border: 1px solid rgba(255,107,53,0.3);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 12px;
+    font-family: 'Orbitron', monospace;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--accent1);
+    text-align: center;
+    text-shadow: 0 0 20px rgba(255,107,53,0.4);
+    box-shadow: 0 0 20px rgba(255,107,53,0.1);
+  }
+  .calc-result span { font-size: 11px; font-weight: 400; display: block; opacity: 0.6; margin-top: 2px; font-family: 'JetBrains Mono', monospace; letter-spacing: 1px; }
+
+  /* THINK PAIR SHARE */
+  .tps-box {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .tps-step {
+    padding: 20px;
+    text-align: center;
+  }
+  .tps-step:not(:last-child) { border-right: 1px solid var(--border); }
+  .tps-icon { font-size: 28px; margin-bottom: 8px; }
+  .tps-name { font-family: 'Orbitron', monospace; font-size: 11px; font-weight: 700; margin-bottom: 6px; letter-spacing: 0.5px; }
+  .tps-time { font-size: 10px; color: var(--muted); background: rgba(255,255,255,0.05); padding: 3px 10px; border-radius: 10px; font-family: 'JetBrains Mono', monospace; }
+  .tps-1 { background: rgba(255,107,53,0.07); }
+  .tps-2 { background: rgba(79,195,247,0.07); }
+  .tps-3 { background: rgba(0,230,118,0.07); }
+
+  /* STEPS LIST */
+  .steps-list { list-style: none; }
+  .steps-list li {
+    display: flex; gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 14px;
+    color: rgba(232,234,246,0.85);
+  }
+  .steps-list li:last-child { border-bottom: none; }
+  .step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1a2a5e, #1e3470);
+    border: 1px solid rgba(79,195,247,0.3);
+    color: var(--accent2);
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* OBJECTIVES */
+  .obj-list { list-style: none; }
+  .obj-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    display: flex; gap: 10px; align-items: flex-start;
+    color: rgba(232,234,246,0.85);
+  }
+  .obj-list li:last-child { border-bottom: none; }
+  .obj-check { color: var(--accent3); font-size: 14px; flex-shrink: 0; margin-top: 3px; text-shadow: 0 0 8px rgba(0,230,118,0.5); }
+
+  /* STANDARDS PILL */
+  .standards { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .std-pill {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    color: rgba(232,234,246,0.65);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 20px;
+    transition: border-color 0.2s;
+  }
+  .std-pill:hover { border-color: rgba(79,195,247,0.3); color: var(--accent2); }
+
+  /* DIFFERENTATION */
+  .diff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .diff-card { border-radius: 10px; padding: 16px; font-size: 13px; }
+  .diff-support { background: rgba(255,215,64,0.07); border: 1px solid rgba(255,215,64,0.2); }
+  .diff-core { background: rgba(79,195,247,0.07); border: 1px solid rgba(79,195,247,0.2); }
+  .diff-extend { background: rgba(234,95,255,0.07); border: 1px solid rgba(234,95,255,0.2); }
+  .diff-tag { font-family: 'Orbitron', monospace; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 8px; }
+  .diff-support .diff-tag { color: var(--accent4); }
+  .diff-core .diff-tag { color: var(--accent2); }
+  .diff-extend .diff-tag { color: var(--accent5); }
+  @media (max-width: 640px) { .diff-grid { grid-template-columns: 1fr; } .tps-box { grid-template-columns: 1fr; } .tps-step:not(:last-child) { border-right: none; border-bottom: 1px solid var(--border); } }
+
+  /* BOTTOM BUTTONS */
+  .bottom-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(8,12,26,0.92);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    padding: 14px 32px;
+    display: flex; gap: 12px; align-items: center; justify-content: center;
+    z-index: 100;
+    box-shadow: 0 -4px 40px rgba(0,0,0,0.6);
+  }
+  .bottom-bar-label { color: rgba(255,255,255,0.25); font-size: 11px; margin-right: 8px; font-family: 'JetBrains Mono', monospace; letter-spacing: 1px; }
+  .btn-print {
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: all 0.18s;
+    display: flex; align-items: center; gap: 8px;
+    letter-spacing: 0.5px;
+  }
+  .btn-lesson { background: rgba(255,215,64,0.2); color: var(--accent4); border: 1px solid rgba(255,215,64,0.35) !important; }
+  .btn-lesson:hover { background: rgba(255,215,64,0.3); box-shadow: 0 0 20px rgba(255,215,64,0.2); }
+  .btn-exit { background: rgba(255,107,53,0.2); color: var(--accent1); border: 1px solid rgba(255,107,53,0.35) !important; }
+  .btn-exit:hover { background: rgba(255,107,53,0.3); box-shadow: 0 0 20px rgba(255,107,53,0.2); }
+  .btn-exit-page { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.1) !important; }
+  .btn-print:hover { transform: translateY(-1px); }
+
+  /* PROGRESS BAR */
+  .progress-bar-wrap {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 28px;
+  }
+  .prog-seg {
+    flex: 1; height: 3px; border-radius: 2px;
+    background: var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .prog-seg.done { background: rgba(79,195,247,0.4); }
+  .prog-seg.active { background: var(--accent2); box-shadow: 0 0 10px rgba(79,195,247,0.5); }
+
+  /* TIMER */
+  .timer-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,215,64,0.1);
+    border: 1px solid rgba(255,215,64,0.2);
+    color: var(--accent4);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-left: auto;
+    transition: all 0.2s;
+  }
+  .timer-badge:hover { background: rgba(255,215,64,0.18); box-shadow: 0 0 12px rgba(255,215,64,0.15); }
+
+  /* PRINT STYLES */
+  @media print {
+    body { background: #fff !important; color: #000 !important; }
+    .bottom-bar, .phase-tabs, .sim-box, .progress-bar-wrap { display: none !important; }
+    .phase-panel { display: block !important; }
+    .hero { padding: 24px; background: #000 !important; }
+    canvas { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-particles"></div>
+  <div class="hero-tag">⚛ Physics Demo Lesson · Grade 9</div>
+  <h1>Newton's Laws of<br><span>Motion</span></h1>
+  <p style="color:rgba(232,234,246,0.5); font-size:14px; max-width:500px; margin-top:10px; position:relative;z-index:1; font-family:'Space Grotesk',sans-serif;">A student-centered, inquiry-based lesson where students discover physics through investigation, simulation, and real-world problem solving.</p>
+  <div class="hero-meta">
+    <span><span class="dot"></span> 15–20 minutes</span>
+    <span><span class="dot"></span> Grades 9–10</span>
+    <span><span class="dot"></span> 20–28 students</span>
+    <span><span class="dot"></span> Student-Centered · Learn by Doing</span>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+  <!-- STANDARDS -->
+  <div style="margin-bottom:28px;">
+    <div class="section-label">Aligned Standards</div>
+    <div class="standards">
+      <span class="std-pill">NGSS HS-PS2-1</span>
+      <span class="std-pill">NGSS HS-PS2-3</span>
+      <span class="std-pill">Common Core Math — Ratio & Proportion</span>
+      <span class="std-pill">IB Physics 2.2</span>
+    </div>
+  </div>
+
+  <!-- LEARNING OBJECTIVES -->
+  <div class="card" style="margin-bottom:28px;">
+    <div class="section-label">Learning Objectives</div>
+    <div class="section-title">By the end of this lesson, students will…</div>
+    <ul class="obj-list">
+      <li><span class="obj-check">●</span> State and explain all three of Newton's Laws of Motion in their own words</li>
+      <li><span class="obj-check">●</span> Apply F = ma to solve real-world force and acceleration problems</li>
+      <li><span class="obj-check">●</span> Identify which Newton's Law explains everyday phenomena (car crashes, rockets, etc.)</li>
+      <li><span class="obj-check">●</span> Analyze and predict outcomes in virtual physics simulations</li>
+      <li><span class="obj-check">●</span> Collaborate effectively in Think-Pair-Share and group investigation activities</li>
+    </ul>
+  </div>
+
+  <!-- PROGRESS TABS -->
+  <div class="section-label" style="margin-bottom:6px;">Lesson Phases</div>
+  <div class="progress-bar-wrap">
+    <div class="prog-seg active" onclick="goPhase(0)" title="Hook"></div>
+    <div class="prog-seg" onclick="goPhase(1)" title="Explore"></div>
+    <div class="prog-seg" onclick="goPhase(2)" title="Explain"></div>
+    <div class="prog-seg" onclick="goPhase(3)" title="Elaborate"></div>
+    <div class="prog-seg" onclick="goPhase(4)" title="Evaluate"></div>
+    <div class="timer-badge" onclick="toggleTimer()" title="Activity Timer" id="timerBadge">⏱ Start Timer</div>
+  </div>
+
+  <div class="phase-tabs">
+    <button class="phase-tab active" onclick="goPhase(0)">🎯 Hook</button>
+    <button class="phase-tab" onclick="goPhase(1)">🔬 Explore</button>
+    <button class="phase-tab" onclick="goPhase(2)">📚 Explain</button>
+    <button class="phase-tab" onclick="goPhase(3)">🌍 Elaborate</button>
+    <button class="phase-tab" onclick="goPhase(4)">✅ Evaluate</button>
+  </div>
+
+  <!-- =================== PHASE 1: HOOK =================== -->
+  <div class="phase-panel active" id="panel-0">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon ic-amber">🎯</div>
+        <div>
+          <div class="card-title">Engage & Hook</div>
+          <div class="card-time">⏱ 3 minutes · <span class="badge badge-discuss">Full Class</span></div>
+        </div>
+      </div>
+      <p style="font-size:14px; margin-bottom:16px; color:var(--muted);">Students observe a surprising phenomenon and generate their own questions. Teacher facilitates, does NOT explain yet.</p>
+      <div class="tps-box">
+        <div class="tps-step tps-1">
+          <div class="tps-icon">🤔</div>
+          <div class="tps-name">Think (Solo)</div>
+          <div style="font-size:12px;margin:6px 0;color:rgba(255,107,53,0.8);">"What will happen when I push a heavy book vs a light book with the same force?"</div>
+          <div class="tps-time">1 min</div>
+        </div>
+        <div class="tps-step tps-2">
+          <div class="tps-icon">👥</div>
+          <div class="tps-name">Pair (Discuss)</div>
+          <div style="font-size:12px;margin:6px 0;color:rgba(79,195,247,0.75);">Share your prediction. Do you agree? What's different?</div>
+          <div class="tps-time">1 min</div>
+        </div>
+        <div class="tps-step tps-3">
+          <div class="tps-icon">📢</div>
+          <div class="tps-name">Share (Class)</div>
+          <div style="font-size:12px;margin:6px 0;color:rgba(0,230,118,0.75);">Groups share out. Teacher records ideas on board — no corrections yet!</div>
+          <div class="tps-time">1 min</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOOK SIMULATION -->
+    <div class="sim-box">
+      <div class="sim-title">🎮 Interactive Demo — Push the Objects! (Click on canvas to apply force)</div>
+      <canvas id="hookCanvas" height="180"></canvas>
+      <div class="sim-controls">
+        <span class="sim-label">Try different masses — same force applied. What do you notice?</span>
+        <button class="sim-btn primary" onclick="applyForce()">Apply Force 🚀</button>
+        <button class="sim-btn" onclick="resetHook()">Reset</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:12px;">🙋 Discussion Prompts</div>
+      <div class="q-card"><div class="q-num">QUESTION 1</div><div class="q-text">Which object moved faster when you applied the same force? Why do you think that happened?</div></div>
+      <div class="q-card"><div class="q-num">QUESTION 2</div><div class="q-text">If you wanted both objects to have the same acceleration, what would you need to change?</div></div>
+      <div class="q-card"><div class="q-num">QUESTION 3</div><div class="q-text">Have you seen this pattern in real life? Give an example.</div></div>
+    </div>
+  </div>
+
+  <!-- =================== PHASE 2: EXPLORE =================== -->
+  <div class="phase-panel" id="panel-1">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon ic-red">🔬</div>
+        <div>
+          <div class="card-title">Student Investigation</div>
+          <div class="card-time">⏱ 5 minutes · <span class="badge badge-group">Groups of 3–4</span></div>
+        </div>
+      </div>
+      <p style="font-size:14px; color:var(--muted); margin-bottom:16px;">Groups investigate Newton's three laws using simulations. Each group records observations and writes their own "law" in plain language before seeing the official definition.</p>
+    </div>
+
+    <!-- INVESTIGATION 1 -->
+    <div class="card" style="border-left:4px solid var(--accent1);">
+      <div class="card-title" style="color:var(--accent1); margin-bottom:4px;">Station A — Law of Inertia</div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;"><span class="badge badge-hands">Hands-on</span> Observe a ball rolling on a frictionless surface</p>
+      <div class="sim-box" style="margin-bottom:0;">
+        <div class="sim-title">Station A: Inertia Simulation — Will it stop?</div>
+        <canvas id="inertiaCanvas" height="140"></canvas>
+        <div class="sim-controls">
+          <label style="color:rgba(255,255,255,0.6);font-size:12px;">Friction: </label>
+          <input type="range" id="frictionSlider" min="0" max="100" value="0" style="width:100px;" oninput="updateFriction(this.value)">
+          <span id="frictionVal" style="color:rgba(255,255,255,0.7);font-size:12px;min-width:80px;">0% (none)</span>
+          <button class="sim-btn primary" onclick="launchBall()">Launch Ball</button>
+          <button class="sim-btn" onclick="resetInertia()">Reset</button>
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <div class="q-card"><div class="q-num">RECORD YOUR OBSERVATION</div><div class="q-text">What happens to the ball when friction = 0? When friction increases?</div><textarea class="q-answer" placeholder="Write your observation here..."></textarea></div>
+        <div class="q-card"><div class="q-num">WRITE THE LAW — In YOUR words</div><div class="q-text">Based on what you saw, complete this sentence: "An object that is moving will..."</div><textarea class="q-answer" placeholder="Write your own version of Law 1 here..."></textarea></div>
+      </div>
+    </div>
+
+    <!-- INVESTIGATION 2 -->
+    <div class="card" style="border-left:4px solid var(--accent2); margin-top:20px;">
+      <div class="card-title" style="color:var(--accent2); margin-bottom:4px;">Station B — Force, Mass & Acceleration</div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;"><span class="badge badge-hands">Hands-on</span> Change mass and force — observe what happens to acceleration</p>
+      <div class="calc-box">
+        <div class="calc-title">⚡ F = ma Explorer</div>
+        <div class="calc-row">
+          <span class="calc-label">Mass (kg)</span>
+          <input type="range" class="calc-input" id="massSlider" min="1" max="100" value="20" style="padding:4px;background:none;border:none;" oninput="calcForce()">
+          <span id="massVal" style="color:rgba(255,255,255,0.8);font-size:14px;min-width:50px;font-family:Syne,sans-serif;font-weight:700;">20 kg</span>
+        </div>
+        <div class="calc-row">
+          <span class="calc-label">Accel. (m/s²)</span>
+          <input type="range" class="calc-input" id="accelSlider" min="1" max="50" value="5" style="padding:4px;background:none;border:none;" oninput="calcForce()">
+          <span id="accelVal" style="color:rgba(255,255,255,0.8);font-size:14px;min-width:50px;font-family:Syne,sans-serif;font-weight:700;">5 m/s²</span>
+        </div>
+        <div class="calc-result">
+          <div id="forceResult">100 N</div>
+          <span>Force = Mass × Acceleration</span>
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <div class="q-card"><div class="q-num">EXPERIMENT</div><div class="q-text">Double the mass while keeping force the same. What happens to acceleration? Try different combinations and record two findings below.</div><textarea class="q-answer" placeholder="Finding 1: ...\nFinding 2: ..."></textarea></div>
+      </div>
+    </div>
+
+    <!-- INVESTIGATION 3 -->
+    <div class="card" style="border-left:4px solid var(--accent3); margin-top:20px;">
+      <div class="card-title" style="color:var(--accent3); margin-bottom:4px;">Station C — Action & Reaction</div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;"><span class="badge badge-hands">Hands-on</span> Two objects push against each other — what do you observe?</p>
+      <div class="sim-box" style="margin-bottom:0;">
+        <div class="sim-title">Station C: Collision Simulation — Action–Reaction</div>
+        <canvas id="collisionCanvas" height="140"></canvas>
+        <div class="sim-controls">
+          <label style="color:rgba(255,255,255,0.6);font-size:12px;">Mass A: </label>
+          <input type="range" id="massASlider" min="10" max="80" value="30" style="width:80px;" oninput="updateCollision()">
+          <span id="massAVal" style="color:rgba(255,255,255,0.7);font-size:12px;min-width:30px;">30</span>
+          <label style="color:rgba(255,255,255,0.6);font-size:12px;">Mass B: </label>
+          <input type="range" id="massBSlider" min="10" max="80" value="30" style="width:80px;" oninput="updateCollision()">
+          <span id="massBVal" style="color:rgba(255,255,255,0.7);font-size:12px;min-width:30px;">30</span>
+          <button class="sim-btn primary" onclick="launchCollision()">Collide!</button>
+          <button class="sim-btn" onclick="resetCollision()">Reset</button>
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <div class="q-card"><div class="q-num">RECORD YOUR OBSERVATION</div><div class="q-text">When two unequal masses collide, which one moves more after impact? Why do you think that is?</div><textarea class="q-answer" placeholder="Write your observation here..."></textarea></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== PHASE 3: EXPLAIN =================== -->
+  <div class="phase-panel" id="panel-2">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon ic-blue">📚</div>
+        <div>
+          <div class="card-title">Structured Notes — The 3 Laws</div>
+          <div class="card-time">⏱ 4 minutes · <span class="badge badge-individual">Individual → Pair</span></div>
+        </div>
+      </div>
+      <p style="font-size:14px; color:var(--muted);">Now students connect their discoveries to the official scientific laws. They compare what they wrote in their own words with Newton's actual statements.</p>
+    </div>
+
+    <div class="three-col">
+      <div class="law-card law-1" data-num="1">
+        <div class="law-name">LAW 1 — Inertia</div>
+        <div class="law-formula">v = constant</div>
+        <div class="law-text">An object at rest stays at rest, and an object in motion stays in motion at the same speed and direction, unless acted upon by an unbalanced force.</div>
+        <div style="margin-top:12px; font-size:12px; color:var(--accent1); font-weight:600; font-family:'Orbitron',monospace; font-size:10px; letter-spacing:1px;">KEY WORD: Inertia</div>
+      </div>
+      <div class="law-card law-2" data-num="2">
+        <div class="law-name">LAW 2 — Force</div>
+        <div class="law-formula">F = ma</div>
+        <div class="law-text">The acceleration of an object depends on the net force acting on it and its mass. Greater force = greater acceleration. Greater mass = less acceleration.</div>
+        <div style="margin-top:12px; font-size:12px; color:var(--accent2); font-weight:600; font-family:'Orbitron',monospace; font-size:10px; letter-spacing:1px;">KEY WORD: Net Force</div>
+      </div>
+      <div class="law-card law-3" data-num="3">
+        <div class="law-name">LAW 3 — Action-Reaction</div>
+        <div class="law-formula">F₁ = −F₂</div>
+        <div class="law-text">For every action, there is an equal and opposite reaction. Forces always come in pairs — when A pushes B, B pushes back on A with equal force.</div>
+        <div style="margin-top:12px; color:var(--accent3); font-weight:600; font-family:'Orbitron',monospace; font-size:10px; letter-spacing:1px;">KEY WORD: Pairs</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <div class="card-title" style="margin-bottom:14px;">✏️ Compare & Connect — Individual Reflection</div>
+      <div class="q-card"><div class="q-num">CONNECT YOUR DISCOVERY</div><div class="q-text">Look at what you wrote during the investigation. How close was your description to Newton's actual law? What surprised you?</div><textarea class="q-answer" style="min-height:80px;" placeholder="My Station A description vs Law 1 was... / What surprised me was..."></textarea></div>
+      <div class="q-card"><div class="q-num">CONCEPT CHECK</div><div class="q-text">A 5 kg object has a net force of 20 N applied. Calculate its acceleration. Show your work.</div><textarea class="q-answer" placeholder="F = ma  →  a = F/m  →  a = ?"></textarea></div>
+    </div>
+
+    <div class="card" style="background:#050812; color:#fff; border-color:var(--border2);">
+      <div style="color:var(--accent4); font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;margin-bottom:16px;letter-spacing:1px;">⚡ PRACTICE — Solve these with a partner</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:14px;">
+          <div style="font-size:12px;color:var(--accent4);font-weight:600;margin-bottom:6px;">PROBLEM 1</div>
+          <div style="font-size:13px;margin-bottom:10px;">A car of mass 1,200 kg accelerates at 3 m/s². What is the net force?</div>
+          <textarea style="width:100%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:6px;padding:8px;color:#fff;font-size:12px;resize:none;min-height:50px;" placeholder="F = ? N"></textarea>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:14px;">
+          <div style="font-size:12px;color:var(--accent4);font-weight:600;margin-bottom:6px;">PROBLEM 2</div>
+          <div style="font-size:13px;margin-bottom:10px;">A force of 500 N acts on an object with mass 25 kg. Find the acceleration.</div>
+          <textarea style="width:100%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:6px;padding:8px;color:#fff;font-size:12px;resize:none;min-height:50px;" placeholder="a = ? m/s²"></textarea>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:14px;">
+          <div style="font-size:12px;color:var(--accent4);font-weight:600;margin-bottom:6px;">PROBLEM 3</div>
+          <div style="font-size:13px;margin-bottom:10px;">If a = 8 m/s² and F = 240 N, what is the mass of the object?</div>
+          <textarea style="width:100%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:6px;padding:8px;color:#fff;font-size:12px;resize:none;min-height:50px;" placeholder="m = ? kg"></textarea>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:14px;">
+          <div style="font-size:12px;color:var(--accent4);font-weight:600;margin-bottom:6px;">CHALLENGE ⭐</div>
+          <div style="font-size:13px;margin-bottom:10px;">A 70 kg astronaut pushes off a 50,000 kg space station with a force of 200 N. Calculate both accelerations.</div>
+          <textarea style="width:100%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:6px;padding:8px;color:#fff;font-size:12px;resize:none;min-height:50px;" placeholder="a_astronaut = ?   a_station = ?"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== PHASE 4: ELABORATE =================== -->
+  <div class="phase-panel" id="panel-3">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon ic-green">🌍</div>
+        <div>
+          <div class="card-title">Real-World Application</div>
+          <div class="card-time">⏱ 4 minutes · <span class="badge badge-group">Group Challenge</span></div>
+        </div>
+      </div>
+      <p style="font-size:14px; color:var(--muted);">Students apply the laws to explain real-world scenarios. Groups pick one scenario and present their explanation to the class.</p>
+    </div>
+
+    <div class="section-label" style="margin-bottom:10px;">Match the Law to Real Life</div>
+    <div class="three-col" style="margin-bottom:24px;">
+      <div class="rw-card">
+        <div class="rw-top">🚗</div>
+        <div class="rw-body">
+          <div class="rw-title">Car Seatbelts</div>
+          <div><span class="rw-law rw-l1">Law 1</span></div>
+          <div class="rw-desc">When a car stops suddenly, your body continues moving forward. The seatbelt exerts an opposing force to stop you — protecting you from inertia.</div>
+        </div>
+      </div>
+      <div class="rw-card">
+        <div class="rw-top">🚀</div>
+        <div class="rw-body">
+          <div class="rw-title">Rocket Launch</div>
+          <div><span class="rw-law rw-l3">Law 3</span></div>
+          <div class="rw-desc">Hot gases are expelled downward (action) and the rocket is pushed upward (reaction). Equal and opposite forces in pairs.</div>
+        </div>
+      </div>
+      <div class="rw-card">
+        <div class="rw-top">⚽</div>
+        <div class="rw-body">
+          <div class="rw-title">Kicking a Football</div>
+          <div><span class="rw-law rw-l2">Law 2</span></div>
+          <div class="rw-desc">A harder kick = greater force = greater acceleration. A heavier ball requires more force for the same acceleration. F = ma in action.</div>
+        </div>
+      </div>
+      <div class="rw-card">
+        <div class="rw-top">🏊</div>
+        <div class="rw-body">
+          <div class="rw-title">Swimming</div>
+          <div><span class="rw-law rw-l3">Law 3</span></div>
+          <div class="rw-desc">Pushing water backward (action) propels you forward (reaction). The water pushes back on you with equal force.</div>
+        </div>
+      </div>
+      <div class="rw-card">
+        <div class="rw-top">🛸</div>
+        <div class="rw-body">
+          <div class="rw-title">Space travel</div>
+          <div><span class="rw-law rw-l1">Law 1</span></div>
+          <div class="rw-desc">In the vacuum of space, with no air friction, a spacecraft keeps moving at the same speed forever unless engines fire.</div>
+        </div>
+      </div>
+      <div class="rw-card">
+        <div class="rw-top">🥊</div>
+        <div class="rw-body">
+          <div class="rw-title">Boxing</div>
+          <div><span class="rw-law rw-l2">Law 2</span></div>
+          <div class="rw-desc">A heavier boxer landing the same punch delivers more force. Understanding F = ma helps athletes optimize training.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border:1px solid rgba(255,215,64,0.3); background:rgba(255,215,64,0.04);">
+      <div class="card-title" style="color:var(--accent4); margin-bottom:12px; font-family:'Orbitron',monospace; font-size:14px;">🏆 Group Design Challenge</div>
+      <p style="font-size:14px; margin-bottom:16px;">Your group is designing a <strong>safety system for a new car</strong>. Use all three Newton's Laws to explain:</p>
+      <ul class="steps-list">
+        <li><span class="step-num">1</span> How does the car's inertia affect what happens to passengers in a crash? (Law 1)</li>
+        <li><span class="step-num">2</span> How should the airbag be designed to reduce the force on a passenger? (Law 2)</li>
+        <li><span class="step-num">3</span> What happens to the car when it hits a wall — and to the wall? (Law 3)</li>
+        <li><span class="step-num">4</span> Present your safety system to the class in 90 seconds.</li>
+      </ul>
+      <textarea class="q-answer" style="margin-top:16px;min-height:100px;" placeholder="Our safety system design... (Group notes)"></textarea>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <div class="card-title" style="margin-bottom:14px;">🔀 Differentiation</div>
+      <div class="diff-grid">
+        <div class="diff-card diff-support">
+          <div class="diff-tag">SUPPORT</div>
+          <div style="font-size:13px;">Use the law cards and sentence starters. Focus on one law for the design challenge. Diagrams instead of full explanations are fine.</div>
+        </div>
+        <div class="diff-card diff-core">
+          <div class="diff-tag">CORE</div>
+          <div style="font-size:13px;">Complete all three parts of the design challenge using correct scientific vocabulary and F = ma calculations where relevant.</div>
+        </div>
+        <div class="diff-card diff-extend">
+          <div class="diff-tag">EXTENSION</div>
+          <div style="font-size:13px;">Calculate the deceleration force on a 75 kg passenger in a crash from 60 km/h to 0 in 0.05 s vs 0.3 s. Compare results.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== PHASE 5: EVALUATE =================== -->
+  <div class="phase-panel" id="panel-4">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon ic-green">✅</div>
+        <div>
+          <div class="card-title">Exit Ticket & Reflection</div>
+          <div class="card-time">⏱ 3 minutes · <span class="badge badge-individual">Individual</span></div>
+        </div>
+      </div>
+      <p style="font-size:14px; color:var(--muted);">Students complete independently — this is formative assessment data for the teacher.</p>
+    </div>
+
+    <div class="card" style="border:1px solid rgba(0,230,118,0.3); background:rgba(0,230,118,0.04);" id="exit-ticket">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+        <div style="background:var(--accent3);color:#fff;padding:8px 18px;border-radius:6px;font-family:Syne,sans-serif;font-size:13px;font-weight:700;">EXIT TICKET</div>
+        <div style="font-size:13px;color:var(--muted);">Complete on your own — 5 minutes</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div>
+          <div class="q-card" style="border-color:var(--accent3);background:rgba(0,230,118,0.05);">
+            <div class="q-num" style="color:var(--accent3);">QUESTION 1 — Knowledge</div>
+            <div class="q-text">State Newton's Second Law in your own words and write its formula.</div>
+            <textarea class="q-answer" placeholder="Law 2 says... Formula: ..."></textarea>
+          </div>
+          <div class="q-card" style="border-color:var(--accent3);background:rgba(0,230,118,0.05);">
+            <div class="q-num" style="color:var(--accent3);">QUESTION 2 — Application</div>
+            <div class="q-text">A 10 kg shopping cart is pushed with 50 N. What is its acceleration?</div>
+            <textarea class="q-answer" placeholder="Show your work: a = F/m = ..."></textarea>
+          </div>
+        </div>
+        <div>
+          <div class="q-card" style="border-color:var(--accent3);background:rgba(0,230,118,0.05);">
+            <div class="q-num" style="color:var(--accent3);">QUESTION 3 — Real World</div>
+            <div class="q-text">Which Newton's Law explains why a rocket moves upward when it expels gas downward? Explain.</div>
+            <textarea class="q-answer" placeholder="Law __  because..."></textarea>
+          </div>
+          <div class="q-card" style="border-color:var(--accent3);background:rgba(0,230,118,0.05);">
+            <div class="q-num" style="color:var(--accent3);">QUESTION 4 — Reflection</div>
+            <div class="q-text">Circle one: Today I feel... <br><strong>🟢 Confident</strong> · <strong>🟡 Mostly got it</strong> · <strong>🔴 Still confused</strong><br>One thing I'm still unsure about:</div>
+            <textarea class="q-answer" placeholder="I'm still unsure about..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;background:rgba(0,230,118,0.07);border-radius:8px;padding:14px;border:1px dashed rgba(0,230,118,0.3);">
+        <div style="font-family:'Orbitron',monospace;font-size:10px;font-weight:700;color:var(--accent3);margin-bottom:6px;letter-spacing:1px;">BONUS (Optional)</div>
+        <div style="font-size:13px;">A 60 kg astronaut and a 90,000 kg space station push off each other with a force of 300 N. Calculate the acceleration of each. What do you notice?</div>
+        <textarea class="q-answer" style="margin-top:8px;" placeholder="a_astronaut = ?   a_station = ?   I notice that..."></textarea>
+      </div>
+    </div>
+
+    <!-- TEACHER NOTES -->
+    <div class="card" style="background:#050812;color:#fff;margin-top:20px;border-color:var(--border2);">
+      <div style="color:var(--accent4);font-family:'Orbitron',monospace;font-size:12px;font-weight:700;margin-bottom:14px;letter-spacing:1px;">📋 TEACHER — Formative Assessment Guide</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px;">
+        <div style="background:rgba(255,255,255,0.06);border-radius:8px;padding:12px;">
+          <div style="color:var(--accent4);font-weight:600;margin-bottom:6px;">🟢 Students who succeed…</div>
+          <div style="color:rgba(255,255,255,0.7);">...can correctly apply F=ma, identify which law applies, and use scientific vocabulary independently. → Ready for friction, normal force, free body diagrams.</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.06);border-radius:8px;padding:12px;">
+          <div style="color:var(--accent1);font-weight:600;margin-bottom:6px;">🔴 Students who struggle…</div>
+          <div style="color:rgba(255,255,255,0.7);">...confuse mass and weight, or cannot rearrange F=ma. → Reteach with concrete manipulatives. Use the differentiation support card.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOMEWORK -->
+    <div class="card" style="border-left:4px solid var(--accent4); margin-top:20px;">
+      <div class="card-title" style="margin-bottom:10px; font-family:'Orbitron',monospace; font-size:13px; color:var(--accent4);">📝 Homework / Extension</div>
+      <ul class="steps-list">
+        <li><span class="step-num" style="background:var(--accent4);color:var(--ink);">1</span> Find one news article or video showing Newton's Laws in action. Write a 3-sentence explanation of which law and how it applies.</li>
+        <li><span class="step-num" style="background:var(--accent4);color:var(--ink);">2</span> Draw a free-body diagram of yourself sitting in a moving car that brakes suddenly. Label all forces.</li>
+        <li><span class="step-num" style="background:var(--accent4);color:var(--ink);">⭐</span> EXTENSION: Research how Formula 1 engineers use F=ma to optimize car design. Bring one insight to share next class.</li>
+      </ul>
+    </div>
+  </div>
+
+</div><!-- end page-wrap -->
+
+<!-- BOTTOM ACTION BAR -->
+<div class="bottom-bar">
+  <span class="bottom-bar-label">PRINT OPTIONS</span>
+  <button class="btn-print btn-lesson" onclick="printLesson()">📋 Print Lesson Plan</button>
+  <button class="btn-print btn-exit" onclick="printExitTicket()">🎫 Print Exit Ticket</button>
+  <button class="btn-print" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);border:1px solid rgba(255,255,255,0.2);" onclick="window.close()">✕ Close</button>
+</div>
+
+<!-- PRINT-ONLY STYLES -->
+<style id="printStyles"></style>
+
+<script>
+// ===== PHASE NAVIGATION =====
+const panels = document.querySelectorAll('.phase-panel');
+const tabs = document.querySelectorAll('.phase-tab');
+const segs = document.querySelectorAll('.prog-seg');
+let currentPhase = 0;
+
+function goPhase(n) {
+  panels.forEach(p => p.classList.remove('active'));
+  tabs.forEach(t => t.classList.remove('active'));
+  segs.forEach((s, i) => { s.classList.remove('active','done'); if(i < n) s.classList.add('done'); });
+  panels[n].classList.add('active');
+  tabs[n].classList.add('active');
+  segs[n].classList.add('active');
+  currentPhase = n;
+  window.scrollTo({ top: 200, behavior: 'smooth' });
+}
+
+// ===== TIMER =====
+let timerInterval = null, timerSeconds = 0, timerRunning = false;
+function toggleTimer() {
+  const badge = document.getElementById('timerBadge');
+  if (!timerRunning) {
+    timerRunning = true;
+    timerInterval = setInterval(() => {
+      timerSeconds++;
+      const m = Math.floor(timerSeconds/60).toString().padStart(2,'0');
+      const s = (timerSeconds%60).toString().padStart(2,'0');
+      badge.textContent = `⏱ ${m}:${s}`;
+    }, 1000);
+  } else {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    timerSeconds = 0;
+    badge.textContent = '⏱ Start Timer';
+  }
+}
+
+// ===== HOOK SIMULATION =====
+const hookCanvas = document.getElementById('hookCanvas');
+const hCtx = hookCanvas.getContext('2d');
+hookCanvas.width = hookCanvas.offsetWidth || 800;
+let boxes = [
+  { x: 80, y: 60, w: 50, h: 50, mass: 5, vx: 0, color: '#e85d2f', label: '5 kg' },
+  { x: 80, y: 130, w: 80, h: 80, mass: 20, vx: 0, color: '#1a6bab', label: '20 kg' }
+];
+let hookAnim = null;
+
+function drawHook() {
+  const W = hookCanvas.width, H = hookCanvas.height = 200;
+  hCtx.fillStyle = '#0d1117';
+  hCtx.fillRect(0, 0, W, H);
+  hCtx.strokeStyle = 'rgba(255,255,255,0.06)';
+  hCtx.beginPath(); hCtx.moveTo(0, H-1); hCtx.lineTo(W, H-1); hCtx.stroke();
+  boxes.forEach(b => {
+    hCtx.fillStyle = b.color;
+    hCtx.beginPath();
+    hCtx.roundRect(b.x, b.y, b.w, b.h, 6);
+    hCtx.fill();
+    hCtx.fillStyle = '#fff';
+    hCtx.font = 'bold 12px Syne, sans-serif';
+    hCtx.textAlign = 'center';
+    hCtx.fillText(b.label, b.x + b.w/2, b.y + b.h/2 + 4);
+    // velocity arrow
+    if (b.vx > 0.5) {
+      hCtx.fillStyle = '#f0a500';
+      hCtx.font = '10px sans-serif';
+      hCtx.fillText(`→ ${b.vx.toFixed(1)} m/s`, b.x + b.w + 30, b.y + b.h/2 + 4);
+    }
+  });
+  // labels
+  hCtx.fillStyle = 'rgba(255,255,255,0.3)';
+  hCtx.font = '11px DM Sans, sans-serif';
+  hCtx.textAlign = 'left';
+  hCtx.fillText('Click canvas or press Apply Force →', 16, 20);
+}
+
+function applyForce() {
+  cancelAnimationFrame(hookAnim);
+  const force = 100;
+  boxes.forEach(b => { b.vx = force / b.mass; });
+  animHook();
+}
+function animHook() {
+  boxes.forEach(b => { b.x += b.vx * 0.8; b.vx *= 0.995; if (b.x > hookCanvas.width - b.w - 10) b.x = hookCanvas.width - b.w - 10; });
+  drawHook();
+  hookAnim = requestAnimationFrame(animHook);
+}
+function resetHook() { cancelAnimationFrame(hookAnim); boxes[0].x = 80; boxes[1].x = 80; boxes[0].vx = 0; boxes[1].vx = 0; drawHook(); }
+hookCanvas.addEventListener('click', applyForce);
+drawHook();
+
+// ===== INERTIA SIMULATION =====
+const inertiaCanvas = document.getElementById('inertiaCanvas');
+const iCtx = inertiaCanvas.getContext('2d');
+inertiaCanvas.width = inertiaCanvas.offsetWidth || 800;
+let ball = { x: 60, y: 80, vx: 0, r: 20 }, friction = 0, inertiaAnim = null;
+
+function drawInertia() {
+  const W = inertiaCanvas.width, H = 140;
+  inertiaCanvas.height = H;
+  iCtx.fillStyle = '#0d1117';
+  iCtx.fillRect(0, 0, W, H);
+  // ground
+  iCtx.fillStyle = friction > 50 ? '#5a3020' : '#1a3050';
+  iCtx.fillRect(0, H - 20, W, 20);
+  iCtx.fillStyle = 'rgba(255,255,255,0.1)';
+  iCtx.font = '10px DM Sans';
+  iCtx.textAlign = 'left';
+  iCtx.fillText(friction > 0 ? 'Rough surface (friction)' : 'Frictionless surface', 10, H - 6);
+  // ball
+  iCtx.beginPath();
+  iCtx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+  iCtx.fillStyle = '#e85d2f';
+  iCtx.fill();
+  if (ball.vx > 0.1) {
+    iCtx.fillStyle = '#f0a500';
+    iCtx.font = 'bold 11px Syne';
+    iCtx.textAlign = 'center';
+    iCtx.fillText(`${ball.vx.toFixed(1)} m/s`, ball.x, ball.y - ball.r - 6);
+  }
+}
+
+function updateFriction(v) {
+  friction = parseInt(v);
+  document.getElementById('frictionVal').textContent = friction === 0 ? '0% (none)' : `${friction}% friction`;
+}
+function launchBall() {
+  cancelAnimationFrame(inertiaAnim);
+  ball = { x: 60, y: 100, vx: 8, r: 20 };
+  animInertia();
+}
+function animInertia() {
+  ball.x += ball.vx;
+  ball.vx -= (friction / 100) * 0.15;
+  if (ball.vx < 0) ball.vx = 0;
+  if (ball.x > inertiaCanvas.width - ball.r) ball.x = inertiaCanvas.width - ball.r;
+  drawInertia();
+  if (ball.vx > 0.05 && ball.x < inertiaCanvas.width - ball.r) inertiaAnim = requestAnimationFrame(animInertia);
+}
+function resetInertia() { cancelAnimationFrame(inertiaAnim); ball = { x: 60, y: 100, vx: 0, r: 20 }; drawInertia(); }
+drawInertia();
+
+// ===== FORCE CALCULATOR =====
+function calcForce() {
+  const m = parseInt(document.getElementById('massSlider').value);
+  const a = parseInt(document.getElementById('accelSlider').value);
+  document.getElementById('massVal').textContent = `${m} kg`;
+  document.getElementById('accelVal').textContent = `${a} m/s²`;
+  document.getElementById('forceResult').textContent = `${(m * a).toLocaleString()} N`;
+}
+
+// ===== COLLISION SIMULATION =====
+const colCanvas = document.getElementById('collisionCanvas');
+const colCtx = colCanvas.getContext('2d');
+colCanvas.width = colCanvas.offsetWidth || 800;
+let colObjs = null, colAnim = null;
+
+function initCollision() {
+  const W = colCanvas.width;
+  const mA = parseInt(document.getElementById('massASlider').value);
+  const mB = parseInt(document.getElementById('massBSlider').value);
+  colObjs = [
+    { x: 60, y: 70, r: Math.max(20, mA/2), vx: 0, mass: mA, color: '#e85d2f', label: 'A' },
+    { x: W - 60, y: 70, r: Math.max(20, mB/2), vx: 0, mass: mB, color: '#1a6bab', label: 'B' }
+  ];
+}
+function drawCollision() {
+  const W = colCanvas.width, H = 140;
+  colCanvas.height = H;
+  colCtx.fillStyle = '#0d1117';
+  colCtx.fillRect(0, 0, W, H);
+  if (!colObjs) { initCollision(); return; }
+  colObjs.forEach(o => {
+    colCtx.beginPath();
+    colCtx.arc(o.x, o.y, o.r, 0, Math.PI*2);
+    colCtx.fillStyle = o.color;
+    colCtx.fill();
+    colCtx.fillStyle = '#fff';
+    colCtx.font = 'bold 13px Syne';
+    colCtx.textAlign = 'center';
+    colCtx.fillText(o.label, o.x, o.y + 5);
+    colCtx.fillStyle = 'rgba(255,255,255,0.5)';
+    colCtx.font = '10px DM Sans';
+    colCtx.fillText(`${o.mass}kg`, o.x, o.y + o.r + 14);
+  });
+}
+function updateCollision() {
+  document.getElementById('massAVal').textContent = document.getElementById('massASlider').value;
+  document.getElementById('massBVal').textContent = document.getElementById('massBSlider').value;
+  initCollision();
+  drawCollision();
+}
+function launchCollision() {
+  cancelAnimationFrame(colAnim);
+  initCollision();
+  const W = colCanvas.width;
+  colObjs[0].vx = 4;
+  colObjs[1].vx = -4;
+  animCollision();
+}
+function animCollision() {
+  const a = colObjs[0], b = colObjs[1];
+  a.x += a.vx; b.x += b.vx;
+  const dist = Math.abs(a.x - b.x);
+  if (dist <= a.r + b.r) {
+    // elastic collision
+    const va2 = ((a.mass - b.mass) * a.vx + 2 * b.mass * b.vx) / (a.mass + b.mass);
+    const vb2 = ((b.mass - a.mass) * b.vx + 2 * a.mass * a.vx) / (a.mass + b.mass);
+    a.vx = va2 * 0.9; b.vx = vb2 * 0.9;
+  }
+  a.vx *= 0.998; b.vx *= 0.998;
+  drawCollision();
+  if (Math.abs(a.vx) > 0.05 || Math.abs(b.vx) > 0.05) colAnim = requestAnimationFrame(animCollision);
+}
+function resetCollision() { cancelAnimationFrame(colAnim); initCollision(); drawCollision(); }
+drawCollision();
+
+// ===== PRINT FUNCTIONS =====
+function printLesson() {
+  const printWin = window.open('', '_blank');
+  const allContent = document.querySelectorAll('.phase-panel');
+  let body = `
+    <style>
+      * { box-sizing:border-box; margin:0; padding:0; }
+      body { font-family: 'DM Sans', Georgia, sans-serif; font-size: 13px; color: #1a1a1a; padding: 32px; line-height:1.5; }
+      h1 { font-size:24px; font-weight:800; margin-bottom:4px; }
+      h2 { font-size:16px; font-weight:700; margin:20px 0 8px; border-bottom:2px solid #e85d2f; padding-bottom:4px; color:#e85d2f; }
+      h3 { font-size:14px; font-weight:700; margin:12px 0 6px; }
+      .header { border-bottom:3px solid #0d1117; padding-bottom:16px; margin-bottom:24px; }
+      .meta { color:#666; font-size:12px; margin-top:6px; }
+      .law-row { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:12px 0; }
+      .law-box { border-radius:8px; padding:12px; }
+      .l1 { background:#fde8e1; } .l2 { background:#dceeff; } .l3 { background:#daf0e4; }
+      .formula { font-size:20px; font-weight:800; margin:4px 0; }
+      .l1 .formula { color:#e85d2f; } .l2 .formula { color:#1a6bab; } .l3 .formula { color:#2a9d5c; }
+      .obj-list li { padding:5px 0; border-bottom:1px solid #eee; font-size:13px; list-style:none; }
+      .phase-title { background:#0d1117; color:#f0a500; padding:8px 16px; border-radius:6px; font-weight:700; font-size:13px; display:inline-block; margin-bottom:10px; }
+      .activity { border-left:4px solid #e85d2f; padding:8px 12px; background:#fafafa; margin:8px 0; border-radius:0 6px 6px 0; }
+      .diff-row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:8px 0; }
+      .diff-box { border-radius:6px; padding:10px; font-size:12px; }
+      .d1 { background:#fef3d8; } .d2 { background:#dceeff; } .d3 { background:#daf0e4; }
+      .tag { font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:4px; }
+      .d1 .tag { color:#8a5a00; } .d2 .tag { color:#1a4c80; } .d3 .tag { color:#1a5c38; }
+      ul { padding-left:16px; }
+      li { margin-bottom:4px; }
+      .two-col { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:8px 0; }
+      .rw-item { background:#f5f0e8; border-radius:6px; padding:10px; }
+      .rw-label { font-size:10px; font-weight:700; padding:2px 8px; border-radius:10px; display:inline-block; margin-bottom:4px; }
+      .rl1 { background:#fde8e1; color:#8a2010; } .rl2 { background:#dceeff; color:#1a4c80; } .rl3 { background:#daf0e4; color:#1a5c38; }
+      @page { margin:20mm; }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <div class="header">
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#e85d2f;">PHYSICS LESSON PLAN</div>
+      <h1>Newton's Laws of Motion</h1>
+      <div class="meta">Grade: 9–10 &nbsp;|&nbsp; Duration: 60 minutes &nbsp;|&nbsp; Approach: Student-Centered, Inquiry-Based &nbsp;|&nbsp; Date: _______________</div>
+    </div>
+
+    <h2>Learning Objectives</h2>
+    <ul class="obj-list">
+      <li>State and explain all three of Newton's Laws of Motion in their own words</li>
+      <li>Apply F = ma to solve real-world force and acceleration problems</li>
+      <li>Identify which Newton's Law explains everyday phenomena</li>
+      <li>Collaborate effectively in Think-Pair-Share and group investigation activities</li>
+    </ul>
+
+    <h2>Standards</h2>
+    <p>NGSS HS-PS2-1 · NGSS HS-PS2-3 · Common Core Math — Ratio & Proportion · IB Physics 2.2</p>
+
+    <h2>Materials</h2>
+    <ul><li>Interactive simulation page (this lesson)</li><li>Mini whiteboards or notebooks</li><li>Printed exit tickets (or digital)</li><li>Physics reference cards (optional)</li></ul>
+
+    <h2>The 3 Laws — Quick Reference</h2>
+    <div class="law-row">
+      <div class="law-box l1"><div style="font-weight:700;font-size:12px;color:#8a2010;">LAW 1 — Inertia</div><div class="formula">v = const</div><div style="font-size:12px;">An object stays at rest or moves at constant velocity unless acted on by an unbalanced force.</div></div>
+      <div class="law-box l2"><div style="font-weight:700;font-size:12px;color:#1a4c80;">LAW 2 — Force</div><div class="formula">F = ma</div><div style="font-size:12px;">Net force = mass × acceleration. Greater force → greater acceleration. Greater mass → less acceleration.</div></div>
+      <div class="law-box l3"><div style="font-weight:700;font-size:12px;color:#1a5c38;">LAW 3 — Action-Reaction</div><div class="formula">F₁ = −F₂</div><div style="font-size:12px;">Every action has an equal and opposite reaction. Forces always come in pairs.</div></div>
+    </div>
+
+    <h2>Lesson Flow (15–20 min)</h2>
+
+    <div class="phase-title">PHASE 1 — Hook (3 min)</div>
+    <div class="activity"><strong>Think-Pair-Share:</strong> "What happens if you push a heavy vs light book with the same force?" Students predict alone (1 min), discuss in pairs (1 min), share with class (1 min). Teacher records ideas without correcting.</div>
+    <div class="activity">🎮 Live demo: Interactive simulation — two boxes of different mass, same force applied. Students observe and note differences.</div>
+
+    <div style="margin-top:14px;"><div class="phase-title">PHASE 2 — Explore (5 min)</div></div>
+    <div class="activity"><strong>Station A — Inertia:</strong> Ball rolling on frictionless vs. high-friction surface. Students write their own "Law 1" before seeing Newton's statement.</div>
+    <div class="activity"><strong>Station B — F = ma Explorer:</strong> Adjust mass and acceleration sliders. Discover the relationship between force, mass, and acceleration. Record two findings.</div>
+    <div class="activity"><strong>Station C — Collision:</strong> Two masses collide. Vary masses and observe. Write an explanation in plain language.</div>
+
+    <div style="margin-top:14px;"><div class="phase-title">PHASE 3 — Explain (4 min)</div></div>
+    <div class="activity">Students compare their written "laws" from Explore phase with Newton's actual laws. Guided notes: copy definitions, add examples. Pair practice: 2 F=ma problems.</div>
+
+    <div style="margin-top:14px;"><div class="phase-title">PHASE 4 — Elaborate (4 min)</div></div>
+    <div class="activity"><strong>Quick Group Challenge:</strong> Design a car safety system using all 3 laws. Groups give a 30-second summary. Real-world scenario cards provide context.</div>
+    <div class="diff-row">
+      <div class="diff-box d1"><div class="tag">Support</div>Sentence starters, focus on 1 law, diagrams acceptable.</div>
+      <div class="diff-box d2"><div class="tag">Core</div>All 3 laws with scientific vocabulary and F=ma.</div>
+      <div class="diff-box d3"><div class="tag">Extension</div>Calculate deceleration forces at different impact times.</div>
+    </div>
+
+    <div style="margin-top:14px;"><div class="phase-title">PHASE 5 — Evaluate (3 min)</div></div>
+    <div class="activity">Exit ticket (individual): State Law 2 · Solve F=ma problem · Identify law in context · Self-assessment traffic light.</div>
+
+    <h2>Real-World Scenarios — Quick Reference</h2>
+    <div class="two-col">
+      <div class="rw-item"><strong>🚗 Seatbelts</strong> <span class="rw-label rl1">Law 1</span><br>Inertia — body keeps moving when car stops.</div>
+      <div class="rw-item"><strong>🚀 Rockets</strong> <span class="rw-label rl3">Law 3</span><br>Gas expelled down → rocket goes up.</div>
+      <div class="rw-item"><strong>⚽ Football</strong> <span class="rw-label rl2">Law 2</span><br>Harder kick → greater force → more acceleration.</div>
+      <div class="rw-item"><strong>🏊 Swimming</strong> <span class="rw-label rl3">Law 3</span><br>Push water back → you move forward.</div>
+    </div>
+
+    <h2>Assessment Guide</h2>
+    <div class="two-col">
+      <div class="rw-item"><strong>🟢 Success:</strong> Correct F=ma application, identifies laws independently, uses scientific vocabulary. → Next: friction, normal force, free-body diagrams.</div>
+      <div class="rw-item"><strong>🔴 Needs support:</strong> Confuses mass/weight, struggles with F=ma rearrangement. → Reteach with physical manipulatives.</div>
+    </div>
+
+    <h2>Homework</h2>
+    <ol><li>Find a news article/video showing Newton's Laws. Write 3-sentence explanation.</li><li>Draw a free-body diagram of yourself in a braking car. Label all forces.</li><li>EXTENSION: Research how F1 engineers use F=ma to optimize car design.</li></ol>
+  `;
+  printWin.document.write(`<!DOCTYPE html><html><head><title>Lesson Plan — Newton's Laws</title></head><body>${body}</body></html>`);
+  printWin.document.close();
+  setTimeout(() => printWin.print(), 600);
+}
+
+function printExitTicket() {
+  const printWin = window.open('', '_blank');
+  const body = `
+    <style>
+      * { box-sizing:border-box; margin:0; padding:0; }
+      body { font-family: Georgia, serif; font-size: 13px; color: #1a1a1a; padding: 32px; }
+      .header { border:3px solid #2a9d5c; border-radius:8px; padding:12px 16px; margin-bottom:20px; background:#f0faf5; display:flex; align-items:center; gap:16px; }
+      .et-badge { background:#2a9d5c; color:#fff; font-weight:700; font-size:12px; padding:6px 14px; border-radius:6px; letter-spacing:1px; white-space:nowrap; }
+      .q-block { border:1px solid #cce8d8; border-radius:6px; padding:14px; margin-bottom:14px; background:#f9fefc; }
+      .q-num { font-size:10px; font-weight:700; letter-spacing:1px; color:#2a9d5c; text-transform:uppercase; margin-bottom:4px; }
+      .q-text { font-size:13px; margin-bottom:8px; }
+      .ans-line { border-bottom:1px solid #ccc; height:26px; margin:6px 0; }
+      .two-col { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+      .bonus { border:2px dashed #2a9d5c; border-radius:6px; padding:12px; margin-top:14px; background:#f0faf5; }
+      .footer { margin-top:20px; border-top:1px solid #ddd; padding-top:10px; font-size:11px; color:#888; display:flex; justify-content:space-between; }
+      .name-row { display:flex; gap:20px; margin-bottom:16px; }
+      .name-field { flex:1; border-bottom:1px solid #999; padding-bottom:4px; font-size:12px; color:#888; }
+      @page { margin:20mm; }
+    </style>
+    <div class="header">
+      <div class="et-badge">EXIT TICKET</div>
+      <div>
+        <div style="font-size:16px;font-weight:700;font-family:sans-serif;">Newton's Laws of Motion</div>
+        <div style="font-size:11px;color:#555;margin-top:2px;">Physics · Grade 9–10 · Complete individually · 5 minutes</div>
+      </div>
+    </div>
+    <div class="name-row">
+      <div class="name-field">Name: ___________________________________</div>
+      <div class="name-field">Date: _____________</div>
+      <div class="name-field">Period: _______</div>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="q-block">
+          <div class="q-num">Question 1 — Knowledge</div>
+          <div class="q-text">State Newton's Second Law in your own words and write its formula.</div>
+          <div class="ans-line"></div>
+          <div class="ans-line"></div>
+          <div class="ans-line"></div>
+          <div style="margin-top:8px;font-size:12px;color:#888;">Formula: ________________________</div>
+        </div>
+        <div class="q-block">
+          <div class="q-num">Question 2 — Calculation</div>
+          <div class="q-text">A 10 kg shopping cart is pushed with a force of 50 N. What is its acceleration?</div>
+          <div class="ans-line"></div>
+          <div class="ans-line"></div>
+          <div style="margin-top:8px;font-size:12px;color:#888;">a = ______ m/s²</div>
+        </div>
+      </div>
+      <div>
+        <div class="q-block">
+          <div class="q-num">Question 3 — Application</div>
+          <div class="q-text">Which Newton's Law explains why a rocket moves upward when it expels gas downward? Explain in 2 sentences.</div>
+          <div class="ans-line"></div>
+          <div class="ans-line"></div>
+          <div class="ans-line"></div>
+          <div style="margin-top:8px;font-size:12px;color:#888;">Law # _______</div>
+        </div>
+        <div class="q-block">
+          <div class="q-num">Question 4 — Self-Assessment</div>
+          <div class="q-text">Circle how you feel about today's lesson:</div>
+          <div style="margin:10px 0;display:flex;gap:12px;font-size:14px;">
+            <span>🟢 Confident</span>
+            <span>🟡 Mostly got it</span>
+            <span>🔴 Still confused</span>
+          </div>
+          <div style="font-size:12px;margin-top:6px;">One thing I'm still unsure about:</div>
+          <div class="ans-line"></div>
+          <div class="ans-line"></div>
+        </div>
+      </div>
+    </div>
+    <div class="bonus">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:#2a9d5c;margin-bottom:6px;">BONUS CHALLENGE ⭐ (Optional)</div>
+      <div style="font-size:13px;">A 60 kg astronaut and a 90,000 kg space station push off each other with a force of 300 N. Calculate the acceleration of each. What do you notice?</div>
+      <div style="margin-top:8px;display:flex;gap:20px;">
+        <span style="font-size:12px;color:#888;">a_astronaut = ____________ m/s²</span>
+        <span style="font-size:12px;color:#888;">a_station = _____________ m/s²</span>
+      </div>
+      <div class="ans-line" style="margin-top:8px;"></div>
+    </div>
+    <div class="footer">
+      <span>Newton's Laws of Motion · Physics Lesson</span>
+      <span>Teacher: _________________________ &nbsp;|&nbsp; Class: _____________</span>
+    </div>
+  `;
+  printWin.document.write(`<!DOCTYPE html><html><head><title>Exit Ticket — Newton's Laws</title></head><body>${body}</body></html>`);
+  printWin.document.close();
+  setTimeout(() => printWin.print(), 600);
+}
+
+// resize canvases on load
+window.addEventListener('load', () => {
+  [hookCanvas, inertiaCanvas, colCanvas].forEach(c => {
+    c.width = c.parentElement.clientWidth || 800;
+  });
+  drawHook();
+  drawInertia();
+  drawCollision();
+});
+window.addEventListener('resize', () => {
+  [hookCanvas, inertiaCanvas, colCanvas].forEach(c => {
+    c.width = c.parentElement.clientWidth || 800;
+  });
+  drawHook(); drawInertia(); drawCollision();
+});
+</script>
+</body>
+</html>
